@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.zip
+__pycache__/
+*.py[cod]
+backend/data/
+!backend/data/.gitkeep

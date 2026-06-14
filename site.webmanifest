@@ -1,0 +1,16 @@
+{
+  "name": "DOGUI Awareness",
+  "short_name": "DOGUI",
+  "description": "Plataforma estatica de concientizacion en ciberseguridad para empresas.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#087f75",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

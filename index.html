@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Plataforma estatica de capacitacion, evaluacion, simulacion y reportes de awareness en ciberseguridad para empresas."
+    />
+    <meta name="theme-color" content="#087f75" />
+    <meta property="og:title" content="DOGUI Awareness" />
+    <meta
+      property="og:description"
+      content="Capacitacion, simulaciones y reportes para reducir el riesgo humano en empresas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://drdavid31.github.io/Doguiapocrifo/" />
+    <meta property="og:image" content="https://drdavid31.github.io/Doguiapocrifo/assets/awareness-dashboard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>DOGUI Awareness</title>
+    <link rel="canonical" href="https://drdavid31.github.io/Doguiapocrifo/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      integrity="sha256-NBFpKCDLjUdUP2lJaqJf1gOjWPRJgEb0HFCKWjNCIQ4="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="DOGUI Awareness">
+          <span class="brand-mark">D</span>
+          <span class="brand-copy">
+            <strong>DOGUI</strong>
+            <small>Awareness</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a href="#planes">Planes</a>
+          <a href="#cursos">Cursos</a>
+          <a href="#operacion">Operacion</a>
+          <a href="#reportes">Reportes</a>
+          <a href="#inteligencia">Inteligencia</a>
+        </nav>
+
+        <label class="plan-switcher" for="planSelect">
+          <span>Plan</span>
+          <select id="planSelect"></select>
+        </label>
+      </header>
+
+      <main id="mainContent">
+        <div class="live-region" id="appStatus" aria-live="polite" aria-atomic="true"></div>
+
+        <section class="overview-band" id="overview">
+          <div class="overview-copy">
+            <p class="eyebrow">Concientizacion en ciberseguridad</p>
+            <h1>DOGUI Awareness</h1>
+            <p class="lead">
+              Capacitacion, simulaciones y reportes para reducir el riesgo humano en empresas.
+            </p>
+
+            <div class="action-row">
+              <a class="button primary" href="#operacion">
+                <i data-lucide="play-circle" aria-hidden="true"></i>
+                Operar demo
+              </a>
+              <button class="button ghost" id="downloadReportBtn" type="button">
+                <i data-lucide="file-down" aria-hidden="true"></i>
+                Reporte PDF
+              </button>
+              <a class="button ghost" href="#inteligencia">
+                <i data-lucide="shield-search" aria-hidden="true"></i>
+                Inteligencia
+              </a>
+            </div>
+
+            <div class="metric-strip" aria-label="Metricas principales">
+              <article>
+                <span id="metricEmployees">0</span>
+                <small>empleados</small>
+              </article>
+              <article>
+                <span id="metricTrained">0%</span>
+                <small>capacitados</small>
+              </article>
+              <article>
+                <span id="metricApproval">0%</span>
+                <small>aprobacion</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="overview-visual">
+            <img src="assets/awareness-dashboard.png" alt="Dashboard visual de DOGUI Awareness" />
+          </div>
+        </section>
+
+        <section class="section-block" id="planes">
+          <div class="section-heading">
+            <p class="eyebrow">Oferta comercial</p>
+            <h2>3 opciones de DOGUI Awareness</h2>
+          </div>
+          <div class="plan-grid" id="planCards"></div>
+        </section>
+
+        <section class="section-block curriculum-band" id="cursos">
+          <div class="section-heading">
+            <p class="eyebrow">Contenido incluido</p>
+            <h2>Catalogo de cursos</h2>
+          </div>
+
+          <div class="tabs" id="audienceTabs" role="tablist" aria-label="Filtros de cursos">
+            <button class="active" type="button" role="tab" aria-selected="true" data-audience="all">
+              <i data-lucide="layout-grid" aria-hidden="true"></i>
+              Todos
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-audience="finance">
+              <i data-lucide="landmark" aria-hidden="true"></i>
+              Finanzas
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-audience="hr">
+              <i data-lucide="users" aria-hidden="true"></i>
+              RH
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-audience="direction">
+              <i data-lucide="briefcase" aria-hidden="true"></i>
+              Direccion
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-audience="it">
+              <i data-lucide="server-cog" aria-hidden="true"></i>
+              TI
+            </button>
+          </div>
+
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section class="section-block operation-band" id="operacion">
+          <div class="section-heading">
+            <p class="eyebrow">Operacion</p>
+            <h2>Capacitacion y evaluacion</h2>
+          </div>
+
+          <div class="workspace-grid">
+            <form class="tool-panel" id="enrollmentForm">
+              <div class="panel-title">
+                <i data-lucide="clipboard-check" aria-hidden="true"></i>
+                <h3>Asignacion</h3>
+              </div>
+
+              <label>
+                Empresa
+                <input id="companyInput" name="company" type="text" autocomplete="organization" />
+              </label>
+
+              <label>
+                Empleado
+                <input id="employeeInput" name="employee" type="text" autocomplete="name" />
+              </label>
+
+              <label>
+                Area
+                <select id="areaSelect" name="area"></select>
+              </label>
+
+              <label>
+                Curso
+                <select id="courseSelect" name="course"></select>
+              </label>
+
+              <label>
+                Total de empleados
+                <input id="employeesInput" name="employees" type="number" min="1" max="5000" step="1" />
+              </label>
+
+              <button class="button primary full" id="completeCourseBtn" type="button">
+                <i data-lucide="check-circle" aria-hidden="true"></i>
+                Marcar curso completado
+              </button>
+            </form>
+
+            <div class="tool-panel quiz-panel">
+              <div class="panel-title">
+                <i data-lucide="list-checks" aria-hidden="true"></i>
+                <h3>Evaluacion rapida</h3>
+              </div>
+
+              <div class="status-line" id="courseStatus">Curso pendiente</div>
+              <div class="question-list" id="questionList"></div>
+
+              <div class="quiz-actions">
+                <button class="button primary" id="gradeQuizBtn" type="button">
+                  <i data-lucide="badge-check" aria-hidden="true"></i>
+                  Calificar
+                </button>
+                <button class="button ghost" id="resetDemoBtn" type="button">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  Reiniciar demo
+                </button>
+              </div>
+
+              <div class="score-box" id="scoreBox">
+                <strong>Sin calificacion</strong>
+                <span>Completa la evaluacion para liberar el reconocimiento.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block certificate-band" id="constancia">
+          <div class="section-heading">
+            <p class="eyebrow">Reconocimiento</p>
+            <h2>PDF de curso completado</h2>
+          </div>
+
+          <div class="certificate-layout">
+            <div class="certificate-preview" id="certificatePreview">
+              <span class="cert-kicker">DOGUI Awareness</span>
+              <h3>Reconocimiento de participacion</h3>
+              <p>Se otorga a</p>
+              <strong id="certEmployee">Empleado</strong>
+              <p>por completar satisfactoriamente</p>
+              <span id="certCourse">Curso DOGUI Awareness</span>
+              <div class="cert-meta">
+                <span id="certCompany">Empresa</span>
+                <span id="certScore">Calificacion pendiente</span>
+                <span id="certFolio">Folio DOGUI-0000</span>
+              </div>
+            </div>
+
+            <div class="tool-panel certificate-actions">
+              <div class="panel-title">
+                <i data-lucide="award" aria-hidden="true"></i>
+                <h3>Emision</h3>
+              </div>
+              <p id="certificateMessage">El reconocimiento se activa con 80% o mas en la evaluacion.</p>
+              <button class="button primary full" id="downloadCertificateBtn" type="button" disabled>
+                <i data-lucide="download" aria-hidden="true"></i>
+                Descargar reconocimiento PDF
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block report-band" id="reportes">
+          <div class="section-heading">
+            <p class="eyebrow">Medicion</p>
+            <h2>Simulacion y reporte ejecutivo</h2>
+          </div>
+
+          <div class="report-grid">
+            <div class="tool-panel simulation-panel">
+              <div class="panel-title">
+                <i data-lucide="mail-warning" aria-hidden="true"></i>
+                <h3>Phishing simulado</h3>
+              </div>
+
+              <label>
+                Campana
+                <select id="campaignSelect"></select>
+              </label>
+
+              <button class="button primary full" id="runSimulationBtn" type="button">
+                <i data-lucide="send" aria-hidden="true"></i>
+                Ejecutar simulacion
+              </button>
+
+              <div class="simulation-metrics">
+                <article>
+                  <strong id="openedMetric">0%</strong>
+                  <span>apertura</span>
+                </article>
+                <article>
+                  <strong id="clickedMetric">0%</strong>
+                  <span>clic</span>
+                </article>
+                <article>
+                  <strong id="reportedMetric">0%</strong>
+                  <span>reporto</span>
+                </article>
+                <article>
+                  <strong id="submittedMetric">0%</strong>
+                  <span>datos</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="tool-panel executive-panel">
+              <div class="panel-title">
+                <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+                <h3>Reporte mensual</h3>
+              </div>
+
+              <div class="report-summary" id="reportSummary"></div>
+
+              <div class="recommendation-list" id="recommendationList"></div>
+
+              <div class="utility-actions">
+                <button class="button ghost" id="shareReportBtn" type="button">
+                  <i data-lucide="clipboard" aria-hidden="true"></i>
+                  Copiar resumen
+                </button>
+                <button class="button ghost" id="exportDataBtn" type="button">
+                  <i data-lucide="download-cloud" aria-hidden="true"></i>
+                  Exportar datos
+                </button>
+                <button class="button ghost" id="importDataBtn" type="button">
+                  <i data-lucide="upload-cloud" aria-hidden="true"></i>
+                  Importar datos
+                </button>
+                <input id="importDataInput" class="visually-hidden" type="file" accept="application/json" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block intel-band" id="inteligencia">
+          <div class="section-heading">
+            <p class="eyebrow">OSINT defensivo</p>
+            <h2>Inteligencia universal de dominios y phishing</h2>
+          </div>
+
+          <div class="intel-dashboard">
+            <div class="workspace-grid">
+              <form class="tool-panel intel-control-panel" id="intelForm">
+                <div class="panel-title">
+                  <i data-lucide="shield-search" aria-hidden="true"></i>
+                  <h3>Busqueda universal</h3>
+                </div>
+
+                <label>
+                  Objetivo a investigar
+                  <input
+                    id="intelTargetInput"
+                    name="intelTarget"
+                    type="text"
+                    placeholder="Ej. DOGUI, banco ejemplo, una persona, una campana, un correo o cualquier keyword"
+                  />
+                </label>
+
+                <label>
+                  Tipo de objetivo
+                  <select id="intelTargetTypeSelect" name="intelTargetType">
+                    <option value="brand">Marca u organizacion</option>
+                    <option value="domain">Dominio</option>
+                    <option value="person">Persona o ejecutivo</option>
+                    <option value="campaign">Campana o evento</option>
+                    <option value="email">Correo o identidad</option>
+                    <option value="generic">Keywords libres</option>
+                  </select>
+                </label>
+
+                <label>
+                  Dominio oficial o referencia
+                  <input id="intelDomainInput" name="intelDomain" type="text" inputmode="url" placeholder="Opcional: ejemplo.com" />
+                </label>
+
+                <label>
+                  Keywords, aliases o indicadores
+                  <textarea
+                    id="brandKeywordsInput"
+                    name="brandKeywords"
+                    rows="3"
+                    placeholder="Alias, siglas, campanas, nombres, correos, productos o terminos relacionados"
+                  ></textarea>
+                </label>
+
+                <label>
+                  TLDs a monitorear
+                  <textarea id="tldInput" name="tlds" rows="2"></textarea>
+                </label>
+
+                <div class="action-row">
+                  <button class="button primary" id="generateThreatBtn" type="button">
+                    <i data-lucide="radar" aria-hidden="true"></i>
+                    Generar monitoreo
+                  </button>
+                  <button class="button ghost" id="exportIntelCsvBtn" type="button">
+                    <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+                    Exportar CSV
+                  </button>
+                </div>
+
+                <div class="status-line" id="intelSourceStatus">
+                  Busca cualquier objetivo: marcas, dominios, personas, campanas, correos o keywords.
+                </div>
+              </form>
+
+              <div class="tool-panel url-analysis-panel">
+                <div class="panel-title">
+                  <i data-lucide="scan-search" aria-hidden="true"></i>
+                  <h3>Analizador de URL e intencion</h3>
+                </div>
+
+                <label>
+                  URL sospechosa
+                  <input id="urlAnalysisInput" type="url" inputmode="url" />
+                </label>
+
+                <label>
+                  HTML o texto visible
+                  <textarea id="htmlAnalysisInput" rows="6"></textarea>
+                </label>
+
+                <button class="button primary full" id="analyzeThreatBtn" type="button">
+                  <i data-lucide="activity" aria-hidden="true"></i>
+                  Analizar riesgo
+                </button>
+
+                <div class="score-box" id="urlRiskBox">
+                  <strong>Sin analisis</strong>
+                  <span>Ingresa una URL o contenido para calcular riesgo.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="intel-results-grid">
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="network" aria-hidden="true"></i>
+                  <h3>Resultados de vigilancia</h3>
+                </div>
+
+                <div class="threat-metrics" aria-label="Metricas de inteligencia">
+                  <article>
+                    <strong id="intelVariantMetric">0</strong>
+                    <span>variantes</span>
+                  </article>
+                  <article>
+                    <strong id="intelHighRiskMetric">0</strong>
+                    <span>alto riesgo</span>
+                  </article>
+                  <article>
+                    <strong id="intelBlocklistMetric">0</strong>
+                    <span>en lista</span>
+                  </article>
+                  <article>
+                    <strong id="intelAverageMetric">0</strong>
+                    <span>score medio</span>
+                  </article>
+                </div>
+
+                <div class="threat-table-wrap">
+                  <table class="threat-table">
+                    <thead>
+                      <tr>
+                        <th>Dominio</th>
+                        <th>Tipo</th>
+                        <th>Score</th>
+                        <th>Senales</th>
+                      </tr>
+                    </thead>
+                    <tbody id="threatResultsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="database-zap" aria-hidden="true"></i>
+                  <h3>Listas Phishing.Database</h3>
+                </div>
+
+                <label>
+                  Dominios o URLs de inteligencia
+                  <textarea id="phishingListInput" rows="7"></textarea>
+                </label>
+
+                <div class="utility-actions">
+                  <button class="button ghost" id="loadPhishingListBtn" type="button">
+                    <i data-lucide="list-plus" aria-hidden="true"></i>
+                    Cargar lista
+                  </button>
+                  <button class="button ghost" id="importPhishingListBtn" type="button">
+                    <i data-lucide="upload" aria-hidden="true"></i>
+                    Importar TXT
+                  </button>
+                  <button class="button ghost" id="clearPhishingListBtn" type="button">
+                    <i data-lucide="trash-2" aria-hidden="true"></i>
+                    Limpiar lista
+                  </button>
+                </div>
+                <input id="phishingListFileInput" class="visually-hidden" type="file" accept=".txt,.csv,text/plain" />
+
+                <div class="report-summary" id="phishingLookupSummary"></div>
+                <div class="recommendation-list" id="intentFindings"></div>
+              </div>
+            </div>
+
+            <div class="tool-panel api-panel">
+              <div class="panel-title">
+                <i data-lucide="server" aria-hidden="true"></i>
+                <h3>Backend CTI FastAPI</h3>
+              </div>
+
+              <div class="api-controls">
+                <label>
+                  URL de API
+                  <input id="apiBaseUrlInput" type="url" inputmode="url" />
+                </label>
+                <label>
+                  Limite de dominios
+                  <input id="apiScanLimitInput" type="number" min="1" max="50" step="1" />
+                </label>
+                <label class="check-control">
+                  <input id="apiScreenshotToggle" type="checkbox" />
+                  <span>Capturar screenshot y HTML</span>
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button class="button primary" id="runBackendScanBtn" type="button">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  Ejecutar scan tecnico
+                </button>
+                <button class="button ghost" id="loadBackendResultsBtn" type="button">
+                  <i data-lucide="history" aria-hidden="true"></i>
+                  Cargar historico
+                </button>
+              </div>
+
+              <div class="report-summary" id="backendApiSummary"></div>
+              <div class="threat-table-wrap">
+                <table class="threat-table">
+                  <thead>
+                    <tr>
+                      <th>Dominio</th>
+                      <th>IP</th>
+                      <th>Status</th>
+                      <th>Riesgo</th>
+                      <th>Reporte</th>
+                    </tr>
+                  </thead>
+                  <tbody id="backendResultsTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="intel-results-grid">
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="badge-alert" aria-hidden="true"></i>
+                  <h3>Fase 2: CT, reputacion y alertas</h3>
+                </div>
+
+                <label>
+                  Keywords para Certificate Transparency
+                  <textarea id="ctKeywordsInput" rows="3"></textarea>
+                </label>
+
+                <div class="utility-actions">
+                  <button class="button ghost" id="runCtMonitorBtn" type="button">
+                    <i data-lucide="certificate" aria-hidden="true"></i>
+                    Revisar CT logs
+                  </button>
+                  <button class="button ghost" id="loadDashboardBtn" type="button">
+                    <i data-lucide="pie-chart" aria-hidden="true"></i>
+                    Dashboard API
+                  </button>
+                  <button class="button ghost" id="loadCampaignsBtn" type="button">
+                    <i data-lucide="workflow" aria-hidden="true"></i>
+                    Campanas
+                  </button>
+                </div>
+
+                <div class="report-summary" id="phaseTwoSummary"></div>
+                <div class="recommendation-list" id="ctHitsList"></div>
+              </div>
+
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="share-2" aria-hidden="true"></i>
+                  <h3>Export CTI / SIEM</h3>
+                </div>
+
+                <label>
+                  Formato de exportacion
+                  <select id="iocExportFormatSelect">
+                    <option value="json">JSON</option>
+                    <option value="csv">CSV</option>
+                    <option value="stix">STIX 2.1</option>
+                    <option value="misp">MISP Event</option>
+                    <option value="opencti">OpenCTI observable</option>
+                    <option value="elastic">Elastic</option>
+                    <option value="sentinel">Microsoft Sentinel</option>
+                    <option value="wazuh">Wazuh</option>
+                  </select>
+                </label>
+
+                <div class="utility-actions">
+                  <button class="button ghost" id="exportIocBtn" type="button">
+                    <i data-lucide="download" aria-hidden="true"></i>
+                    Exportar IOCs
+                  </button>
+                  <button class="button ghost" id="loadAlertsBtn" type="button">
+                    <i data-lucide="bell" aria-hidden="true"></i>
+                    Alertas
+                  </button>
+                  <button class="button ghost" id="getTakedownBtn" type="button">
+                    <i data-lucide="file-warning" aria-hidden="true"></i>
+                    Takedown
+                  </button>
+                </div>
+
+                <div class="score-box" id="exportStatusBox">
+                  <strong>Listo para CTI</strong>
+                  <span>Exporta hallazgos hacia SIEM, MISP, OpenCTI o paquete JSON.</span>
+                </div>
+              </div>
+
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="briefcase" aria-hidden="true"></i>
+                  <h3>Cliente, seguimiento y scheduler</h3>
+                </div>
+
+                <label>
+                  Nombre del cliente
+                  <input id="clientNameInput" type="text" />
+                </label>
+
+                <label>
+                  Dominios legitimos
+                  <textarea id="clientDomainsInput" rows="2"></textarea>
+                </label>
+
+                <label>
+                  Sensibilidad
+                  <select id="clientSensitivitySelect">
+                    <option value="critico">Critico</option>
+                    <option value="alto">Alto</option>
+                    <option value="normal">Normal</option>
+                    <option value="basico">Basico</option>
+                  </select>
+                </label>
+
+                <label>
+                  Intervalo de monitoreo
+                  <select id="monitorIntervalSelect">
+                    <option value="60">Cada hora</option>
+                    <option value="1440">Diario</option>
+                    <option value="10080">Semanal</option>
+                  </select>
+                </label>
+
+                <label>
+                  Estado del ultimo hallazgo
+                  <select id="caseStatusSelect">
+                    <option value="Confirmado phishing">Confirmado phishing</option>
+                    <option value="Sospechoso">Sospechoso</option>
+                    <option value="Falso positivo">Falso positivo</option>
+                    <option value="Pendiente de analisis">Pendiente de analisis</option>
+                    <option value="Sitio legitimo">Sitio legitimo</option>
+                    <option value="Reportado">Reportado</option>
+                    <option value="En takedown">En takedown</option>
+                    <option value="Dado de baja">Dado de baja</option>
+                    <option value="Reaparecio">Reaparecio</option>
+                  </select>
+                </label>
+
+                <label>
+                  Analista asignado
+                  <input id="analystNameInput" type="text" />
+                </label>
+
+                <label>
+                  Comentarios de revision
+                  <textarea id="analystCommentsInput" rows="3"></textarea>
+                </label>
+
+                <label class="check-control">
+                  <input id="requiresTakedownToggle" type="checkbox" />
+                  <span>Requiere takedown</span>
+                </label>
+
+                <label class="check-control">
+                  <input id="clientNotifiedToggle" type="checkbox" />
+                  <span>Cliente notificado</span>
+                </label>
+
+                <div class="utility-actions">
+                  <button class="button ghost" id="createClientBtn" type="button">
+                    <i data-lucide="user-plus" aria-hidden="true"></i>
+                    Crear cliente
+                  </button>
+                  <button class="button ghost" id="startMonitorBtn" type="button">
+                    <i data-lucide="clock-3" aria-hidden="true"></i>
+                    Iniciar monitor
+                  </button>
+                  <button class="button ghost" id="updateCaseStatusBtn" type="button">
+                    <i data-lucide="badge-check" aria-hidden="true"></i>
+                    Guardar estado
+                  </button>
+                </div>
+
+                <div class="score-box" id="clientMonitorStatusBox">
+                  <strong>Modo cliente listo</strong>
+                  <span>Define cliente, dominios y monitoreo periodico desde la API.</span>
+                </div>
+              </div>
+
+              <div class="tool-panel">
+                <div class="panel-title">
+                  <i data-lucide="brain-circuit" aria-hidden="true"></i>
+                  <h3>Fase 3: DRP, evidencia y respuesta</h3>
+                </div>
+
+                <div class="utility-actions">
+                  <button class="button ghost" id="loadPhaseThreeBtn" type="button">
+                    <i data-lucide="gauge" aria-hidden="true"></i>
+                    Resumen fase 3
+                  </button>
+                  <button class="button ghost" id="enrichLatestIntelOwlBtn" type="button">
+                    <i data-lucide="sparkles" aria-hidden="true"></i>
+                    Intel Owl
+                  </button>
+                  <button class="button ghost" id="analyzeEmailSecurityBtn" type="button">
+                    <i data-lucide="mail-check" aria-hidden="true"></i>
+                    SPF/DMARC/MX
+                  </button>
+                </div>
+
+                <div class="report-summary" id="phaseThreeSummary"></div>
+                <div class="recommendation-list" id="phaseThreeFindings"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>DOGUI Awareness</span>
+        <a href="#overview">Inicio</a>
+        <a href="#constancia">Constancia</a>
+        <a href="#reportes">Reportes</a>
+        <a href="#inteligencia">Inteligencia</a>
+      </footer>
+    </div>
+  </body>
+</html>

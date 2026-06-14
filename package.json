@@ -1,0 +1,25 @@
+{
+  "name": "doguiapocrifo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma estatica de awareness en ciberseguridad para empresas.",
+  "homepage": "https://drdavid31.github.io/Doguiapocrifo/",
+  "scripts": {
+    "check": "node --check app.js",
+    "api": "uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000",
+    "serve": "npx --yes serve . --listen 4173",
+    "start": "npx --yes serve . --listen 4173"
+  },
+  "keywords": [
+    "awareness",
+    "cybersecurity",
+    "training",
+    "static-site",
+    "cti",
+    "phishing",
+    "osint",
+    "brand-protection",
+    "drp"
+  ],
+  "license": "UNLICENSED"
+}

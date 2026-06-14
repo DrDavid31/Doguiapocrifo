@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dogui-awareness-cti
+    env: docker
+    dockerfilePath: ./Dockerfile.full
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: DOGUI_ALLOWED_ORIGINS
+        value: "*"

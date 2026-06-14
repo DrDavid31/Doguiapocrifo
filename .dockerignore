@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+coverage
+dist
+*.zip
+backend/data/*
+!backend/data/.gitkeep
+README.md
+Dockerfile
